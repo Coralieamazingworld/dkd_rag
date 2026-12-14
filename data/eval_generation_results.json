@@ -1,0 +1,1158 @@
+{
+  "summary": {
+    "retriever": "hybrid+rerank",
+    "k": 5,
+    "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+    "in_scope": {
+      "n": 48,
+      "answered_rate": 0.9791666666666666,
+      "citation_accuracy": 0.8958333333333334,
+      "numeric_recall": 0.9289930555555556,
+      "numeric_all_rate": 0.8125,
+      "grounded_rate": 0.9946808510638298,
+      "citation_valid_rate": 1.0
+    },
+    "out_of_scope": {
+      "n": 6,
+      "abstention_accuracy": 1.0
+    }
+  },
+  "in_scope": [
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42411217"
+      ],
+      "citation_ok": false,
+      "citation_valid": true,
+      "numeric_recall": 0.4,
+      "numeric_all": false,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-01",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "30990260",
+        "42411217",
+        "42447130",
+        "41926219",
+        "42170981"
+      ],
+      "answer": "In the CREDENCE trial, canagliflozin reduced the risk of the primary composite outcome by 34% (hazard ratio, 0.66; 95% confidence interval, 0.53 to 0.81; P<0.001) compared to placebo. [PMID 42411217]"
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "30990260"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 0.875,
+      "numeric_all": false,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-02",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "42411217",
+        "42475421",
+        "30990260",
+        "42318208",
+        "42199152"
+      ],
+      "answer": "The patients enrolled in the CREDENCE trial had type 2 diabetes and albuminuric chronic kidney disease, with an estimated glomerular filtration rate (GFR) of 30 to <90 ml per minute per 1.73 m² of body-surface area and an albumin-to-creatinine ratio of >300 to 5000. [PMID 30990260]"
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42411217"
+      ],
+      "citation_ok": false,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-03",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "30990260",
+        "41926219",
+        "41147324",
+        "42411217",
+        "42170981"
+      ],
+      "answer": "The dose of canagliflozin used in the CREDENCE trial was 100 mg daily. It was compared against placebo [PMID 42411217]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42411217"
+      ],
+      "citation_ok": false,
+      "citation_valid": true,
+      "numeric_recall": 0.8,
+      "numeric_all": false,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-04",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "30990260",
+        "42411217",
+        "42447130",
+        "41984139",
+        "39985815"
+      ],
+      "answer": "In the CREDENCE trial, the hazard ratio for the renal-specific composite outcome of end-stage kidney disease, doubling of creatinine, or death from renal causes was 0.66 (95% confidence interval [CI], 0.53 to 0.81) [PMID 42411217]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "30990260"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-05",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "42170981",
+        "42745596",
+        "30990260",
+        "42411217",
+        "41696107"
+      ],
+      "answer": "The relative risk of end-stage kidney disease was lower by 32% in the canagliflozin group compared to the placebo group, with a hazard ratio of 0.68 (95% CI, 0.54 to 0.86; P = 0.002) [PMID 30990260]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "30990260"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-06",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "30990260",
+        "30990260",
+        "41926219",
+        "42170981",
+        "42411217"
+      ],
+      "answer": "In the CREDENCE trial, the event rates for the primary outcome were 43.2 per 1000 patient-years in the canagliflozin group and 61.2 per 1000 patient-years in the placebo group. [PMID 30990260]"
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "30990260"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-07",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "30990260",
+        "42411217",
+        "40752533",
+        "30990260",
+        "41293379"
+      ],
+      "answer": "The canagliflozin group had a lower risk of cardiovascular death, myocardial infarction, or stroke compared to the placebo group, with a hazard ratio of 0.80 (95% CI, 0.67 to 0.95; P = 0.01) [PMID 30990260]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "30990260"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-08",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "30990260",
+        "42411217",
+        "30990260",
+        "40752533",
+        "42745596"
+      ],
+      "answer": "The canagliflozin group had a lower risk of hospitalization for heart failure compared to the placebo group in the CREDENCE trial. Specifically, the hazard ratio was 0.61 (95% CI, 0.47 to 0.80; P<0.001) [PMID 30990260]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "30990260"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-09",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "30990260",
+        "30990260",
+        "42699509",
+        "42842246",
+        "42868053"
+      ],
+      "answer": "The median follow-up in the CREDENCE trial was 2.62 years. The trial was stopped early after a planned interim analysis on the recommendation of the data and safety monitoring committee, as the primary outcome was significantly reduced in the canagliflozin group compared to the placebo group [PMID 30990260]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "30990260"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "credence-10",
+      "gold_pmid": "30990260",
+      "retrieved_pmids": [
+        "30990260",
+        "42411217",
+        "41926219",
+        "30990260",
+        "42507670"
+      ],
+      "answer": "The CREDENCE trial did not show a significant increase in the risk of amputation or fracture with canagliflozin. Specifically, [PMID 30990260] states that there were no significant differences in rates of amputation or fracture between the canagliflozin group and the placebo group."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42693414"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42693414",
+      "gold_pmid": "42693414",
+      "retrieved_pmids": [
+        "42693414",
+        "41878680",
+        "42491069",
+        "42634326",
+        "42512859"
+      ],
+      "answer": "The median change in estimated glomerular filtration rate (eGFR) after finerenone initiation in the study cohort was a decrease from 53.5 [41.0-74.5] to 51.0 [38.0-73.0] mL/min/1.73m², corresponding to a median change of -2.0 [-6.0 to 1.0] mL/min/1.73m² (P<0.001) [PMID 42693414]."
+    },
+    {
+      "abstained": true,
+      "cited_pmids": [],
+      "citation_ok": false,
+      "citation_valid": true,
+      "numeric_recall": 0.0,
+      "numeric_all": false,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42310119",
+      "gold_pmid": "42310119",
+      "retrieved_pmids": [
+        "42310119",
+        "42513491",
+        "40608494",
+        "42095727",
+        "42709370"
+      ],
+      "answer": "The retrieved literature does not cover this."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41971131"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 0.8,
+      "numeric_all": false,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41971131",
+      "gold_pmid": "41971131",
+      "retrieved_pmids": [
+        "41971131",
+        "41994811",
+        "41449374",
+        "41255512",
+        "42487356"
+      ],
+      "answer": "The odds ratio for the reduction in urinary albumin excretion rate with insulin pump therapy compared to multiple subcutaneous insulin injections in patients with early-stage diabetic nephropathy was -2.03, with a 95% confidence interval of -2.53 to -1.52 [PMID 41971131]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42257377"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 0.5,
+      "numeric_all": false,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42257377",
+      "gold_pmid": "42257377",
+      "retrieved_pmids": [
+        "42257377",
+        "41306290",
+        "42514137",
+        "42828325",
+        "42862046"
+      ],
+      "answer": "The dose of protocatechuic acid that significantly attenuated the expression of apoptotic and ferroptotic markers and reduced the number of TUNEL-positive cells in the kidney tissues of diabetic rats was 100 mg/kg [PMID 42257377]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41365423"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41365423",
+      "gold_pmid": "41365423",
+      "retrieved_pmids": [
+        "41365423",
+        "41365423",
+        "41365423",
+        "41365423",
+        "41208627"
+      ],
+      "answer": "The recommended target range for continuous glucose monitoring (CGM) in women with type 1 diabetes (T1D) during preconception care is 0.70-1.80g/L (3.9-10mmol/L), and it is recommended to achieve this range at least 70% of the time [PMID 41365423]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42797514"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42797514",
+      "gold_pmid": "42797514",
+      "retrieved_pmids": [
+        "42797514",
+        "42663637",
+        "41771606",
+        "41353763",
+        "40736512"
+      ],
+      "answer": "In acute kidney injury, PRDM16 functions as an endogenous protective hub that simultaneously suppresses ferroptosis, apoptosis, and pyroptosis through distinct downstream pathways [PMID 42797514]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42107815"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42107815",
+      "gold_pmid": "42107815",
+      "retrieved_pmids": [
+        "42107815",
+        "42003157",
+        "41984139",
+        "41298175",
+        "42714219"
+      ],
+      "answer": "The adjusted hazard ratio for the association between WFDC2 and the composite outcome in IgA nephropathy was 3.63, with a p-value less than 0.001 [PMID 42107815]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41983069"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41983069",
+      "gold_pmid": "41983069",
+      "retrieved_pmids": [
+        "41983069",
+        "41306673",
+        "41752981",
+        "41298175",
+        "42577353"
+      ],
+      "answer": "The adjusted odds ratio for the association between a 0.1 mmol/L increase in remnant cholesterol and the risk of diabetic kidney disease in type 2 diabetes patients was 1.43 (95% CI = 1.10-1.86) [PMID 41983069]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42750649"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42750649",
+      "gold_pmid": "42750649",
+      "retrieved_pmids": [
+        "42750649",
+        "41578591",
+        "41981502",
+        "41804189",
+        "42592375"
+      ],
+      "answer": "The risk ratio of hyperkalaemia for finerenone plus empagliflozin compared to empagliflozin alone was 2.48 with a 95% confidence interval of [1.22, 5.06] [PMID 42750649]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41227374"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41227374",
+      "gold_pmid": "41227374",
+      "retrieved_pmids": [
+        "41227374",
+        "42767451",
+        "41527673",
+        "41375725",
+        "41150789"
+      ],
+      "answer": "Advanced glycation end products reduced EZH2 expression in TKPTS cells. [PMID 41227374]"
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42851802"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42851802",
+      "gold_pmid": "42851802",
+      "retrieved_pmids": [
+        "42851802",
+        "42750649",
+        "42851802",
+        "42741732",
+        "42070997"
+      ],
+      "answer": "The hazard ratio for kidney outcomes comparing SGLT2 inhibitors to finerenone was 0.83, with a 95% credible interval of 0.73-0.95. The posterior probability of SGLT2 inhibitors being superior to finerenone for kidney protection when the two finerenone trials were analyzed separately was greater than 99.9% [fixed effects]; 96% [random effects] [PMID 42851802]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41255512"
+      ],
+      "citation_ok": false,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42345278",
+      "gold_pmid": "42345278",
+      "retrieved_pmids": [
+        "42345278",
+        "41255512",
+        "41162884",
+        "42644076",
+        "42597658"
+      ],
+      "answer": "A recent cross-sectional study found that peripheral neuropathy, assessed by the Toronto Clinical Neuropathy Score (TCNS), was associated with diabetic nephropathy based on microalbuminuria in individuals with well-controlled type 2 diabetes and preserved renal function [PMID 41255512]. Specifically, a clear stepwise increase in albuminuria was observed with rising neuropathy severity, with nephropathy prevalence ranging from 42% in patients without neuropathy to 72% in those with severe neuropathy. A significant positive correlation between the Toronto Clinical Scoring System (TCS) and the urinary albumin-to-creatinine ratio (UACR) (ρ = 0.29, p = 0.0012) was also reported, supporting a progressive link between nerve and kidney involvement."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41640026"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 0.8,
+      "numeric_all": false,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41640026",
+      "gold_pmid": "41640026",
+      "retrieved_pmids": [
+        "42039134",
+        "42850611",
+        "40734446",
+        "41640026",
+        "40946347"
+      ],
+      "answer": "The urine albumin-to-creatinine ratio (UACR) was significantly higher in DN rats compared to the control group. Specifically, the UACR in DN rats was 269.97 ± 24.59 mg/g, while in the control group, it was 18.53 ± 0.92 mg/g [PMID 41640026]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41268772"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41268772",
+      "gold_pmid": "41268772",
+      "retrieved_pmids": [
+        "42147114",
+        "42477596",
+        "41169470",
+        "41647113",
+        "41268772"
+      ],
+      "answer": "The area under the curve (AUC) for the combined model predicting diabetic nephropathy in the study was 0.906 [PMID 41268772]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42806907"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42806907",
+      "gold_pmid": "42806907",
+      "retrieved_pmids": [
+        "42806907",
+        "41365423",
+        "39544642",
+        "41174864",
+        "42333958"
+      ],
+      "answer": "According to the study, 22.5% of type 1 diabetes (T1D) patients achieved good glycemic control, and their mean HbA1c level was 8.96% ± 1.98%. [PMID 42806907]"
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42807762"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42807762",
+      "gold_pmid": "42807762",
+      "retrieved_pmids": [
+        "42807762",
+        "42205215",
+        "42494200",
+        "41751430",
+        "41375725"
+      ],
+      "answer": "After adjustment for age, diabetes duration, body mass index, fasting blood sugar, glycated hemoglobin, homeostasis model assessment of insulin resistance, triglycerides, low-density lipoprotein cholesterol, and high-density lipoprotein cholesterol, amylin levels were significantly lower in the DN group compared to the DM group. Multivariable logistic regression showed that higher amylin levels were associated with lower odds of DN [PMID 42807762]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42892474"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42892474",
+      "gold_pmid": "42892474",
+      "retrieved_pmids": [
+        "42892474",
+        "42820494",
+        "42511482",
+        "41113491",
+        "42168844"
+      ],
+      "answer": "Podocyte-specific SAHH deletion significantly exacerbated streptozotocin (STZ)-induced diabetic kidney injury in mice [PMID 42892474]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41719294"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41719294",
+      "gold_pmid": "41719294",
+      "retrieved_pmids": [
+        "41719294",
+        "42016242",
+        "41348467",
+        "40888270",
+        "42634195"
+      ],
+      "answer": "The prevalence of diabetic kidney disease (DKD) among the 204 T2DM patients in the study was 37.3% (95% CI: 30.6-44.3) [PMID 41719294]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42470323"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42470323",
+      "gold_pmid": "42470323",
+      "retrieved_pmids": [
+        "41291502",
+        "42470323",
+        "41793702",
+        "42238242",
+        "42074710"
+      ],
+      "answer": "The adjusted odds ratio for the association between urinary GDF15 and DKD occurrence, and its corresponding 95% confidence interval, was 1.43 (95% CI 1.20-1.75) [PMID 42470323]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41936671"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 0.6666666666666666,
+      "numeric_all": false,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41936671",
+      "gold_pmid": "41936671",
+      "retrieved_pmids": [
+        "41936671",
+        "39985815",
+        "41479822",
+        "42083774",
+        "41820026"
+      ],
+      "answer": "The in-hospital death rate was significantly higher in the long-DMN group (14.9%) compared to the other group (5.8%) [PMID 41936671]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41407378"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 0.75,
+      "numeric_all": false,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41407378",
+      "gold_pmid": "41407378",
+      "retrieved_pmids": [
+        "41407378",
+        "42862833",
+        "40608494",
+        "42688121",
+        "41837122"
+      ],
+      "answer": "The change in glycosylated hemoglobin A1c (HbA1c) from baseline to the second follow-up in patients with type 2 diabetes and early-stage diabetic kidney disease after the intervention was from 7.51% at baseline to 7.10% at the second follow-up [PMID 41407378]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42386087"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42386087",
+      "gold_pmid": "42386087",
+      "retrieved_pmids": [
+        "42386087",
+        "41306290",
+        "41790500",
+        "42461218",
+        "40752533"
+      ],
+      "answer": "In vitro experiments demonstrated that senkyunolide A at a concentration of 50 μmol/L significantly ameliorated high glucose-induced podocyte injury, apoptosis, and mitochondrial dysfunction [PMID 42386087]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42046411"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42046411",
+      "gold_pmid": "42046411",
+      "retrieved_pmids": [
+        "42046411",
+        "42826018",
+        "42144972",
+        "42643233",
+        "42002877"
+      ],
+      "answer": "The hazard ratio for incident microvascular complications in the active WW group compared to the inactive group was 0.71 [95% CI 0.61-0.82] [PMID 42046411]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42826018"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42826018",
+      "gold_pmid": "42826018",
+      "retrieved_pmids": [
+        "42826018",
+        "42826018",
+        "42046411",
+        "42002877",
+        "42896455"
+      ],
+      "answer": "The hazard ratio for the association between smoking cessation for 8 or more years and the risk of all microvascular complications among continuous smokers was 0.81 (95% CI, 0.70-0.95) [PMID 42826018]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41110501"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41110501",
+      "gold_pmid": "41110501",
+      "retrieved_pmids": [
+        "41110501",
+        "42745573",
+        "42759817",
+        "42537843",
+        "42707184"
+      ],
+      "answer": "Proximal tubule-specific Angptl8 knockout ameliorated tubular injury in DKD mice [PMID 41110501]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41459177"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41459177",
+      "gold_pmid": "41459177",
+      "retrieved_pmids": [
+        "41459177",
+        "42239940",
+        "42381983",
+        "41280375",
+        "41140685"
+      ],
+      "answer": "The area under the curve (AUC) for the ROC analysis of serum sCD36 in diagnosing advanced diabetic nephropathy was 0.908 [PMID 41459177]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42379433"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42379433",
+      "gold_pmid": "42379433",
+      "retrieved_pmids": [
+        "42379433",
+        "41433313",
+        "42450176",
+        "42037284",
+        "42000396"
+      ],
+      "answer": "The predominant KHK isoform expressed in the liver, kidney, and small intestine that drives fructose-related metabolic pathologies is KHK-C [PMID 42379433]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42298915"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42298915",
+      "gold_pmid": "42298915",
+      "retrieved_pmids": [
+        "42298915",
+        "41907558",
+        "40758098",
+        "41994811",
+        "42436435"
+      ],
+      "answer": "In patients with type 2 diabetes mellitus (T2DM), DPP4 activity in both unstimulated and LPS-stimulated monocytes was significantly and positively correlated with the urinary albumin-to-creatinine ratio (UACR). [PMID 42298915]"
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "39957315"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-39957315",
+      "gold_pmid": "39957315",
+      "retrieved_pmids": [
+        "39957315",
+        "41097990",
+        "41944350",
+        "40464186",
+        "40468989"
+      ],
+      "answer": "The two biomarkers identified as causally linked to DKD in this study were CMAS and RGS10. Both showed reduced expression in DKD compared to normal conditions [PMID 39957315]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41350700"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41350700",
+      "gold_pmid": "41350700",
+      "retrieved_pmids": [
+        "41350700",
+        "42815975",
+        "40125863",
+        "41519698",
+        "41694560"
+      ],
+      "answer": "The hazard ratio for the association between fiber intake and the risk of diabetic kidney disease (DKD) in hyperglycemic individuals, per 5 g/d increase in fiber intake, was 0.92 (95% CI 0.89-0.96) [PMID 41350700]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41247138"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 0.75,
+      "ungrounded_numbers": [
+        18287.0
+      ],
+      "qid": "auto-41247138",
+      "gold_pmid": "41247138",
+      "retrieved_pmids": [
+        "41247138",
+        "41455516",
+        "41991218",
+        "42862833",
+        "41338934"
+      ],
+      "answer": "In the study described in [1], among 18,287 participants with diabetes, 3,247 developed diabetic kidney disease over a median follow-up of 14.6 years. [PMID 41247138]"
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41276776"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41276776",
+      "gold_pmid": "41276776",
+      "retrieved_pmids": [
+        "41276776",
+        "42356588",
+        "42688274",
+        "42403715",
+        "42403715"
+      ],
+      "answer": "The effect of anacardic acid on creatinine clearance in type 2 diabetic rats was an increase. Specifically, the in vivo results demonstrated that anacardic acid treatment had an effective improvement of insulin sensitivity as evidenced by low HOMA-IR, and suppression of DN progression as evidenced by high creatinine clearance [PMID 41276776]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42780336"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42780336",
+      "gold_pmid": "42780336",
+      "retrieved_pmids": [
+        "42780336",
+        "42780336",
+        "42384354",
+        "41977470",
+        "40719085"
+      ],
+      "answer": "The apparent KD value for the interaction between baicalein and immobilized recombinant human FN1 as detected by SPR was 8.04 × 10^-5 M [PMID 42780336]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "41027828"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-41027828",
+      "gold_pmid": "41027828",
+      "retrieved_pmids": [
+        "41027828",
+        "42750649",
+        "42778649",
+        "42003157",
+        "42219273"
+      ],
+      "answer": "Post hoc analysis of clinical trials on finerenone and SGLT2i found no significant differences in the primary composite cardiorenal outcome by race/ethnicity, suggesting consistent efficacy of these medications across diverse populations. [PMID 41027828]"
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42345331"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42345331",
+      "gold_pmid": "42345331",
+      "retrieved_pmids": [
+        "42345331",
+        "42519180",
+        "42345331",
+        "42445643",
+        "41849636"
+      ],
+      "answer": "The area under the curve (AUC) for the combination of all four OCTA parameters (SCP-VD, DCP-VD, PERIM, AI) in diagnosing NPDR with DKD was 0.94 [PMID 42345331]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42467084"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42467084",
+      "gold_pmid": "42467084",
+      "retrieved_pmids": [
+        "42467084",
+        "42021480",
+        "41907558",
+        "41913207",
+        "42337491"
+      ],
+      "answer": "In a cohort of 201 individuals with type 2 diabetes mellitus, circulating ApoJ concentrations were positively associated with indices of renal dysfunction [PMID 42467084]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42475265"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42475265",
+      "gold_pmid": "42475265",
+      "retrieved_pmids": [
+        "42475265",
+        "41884608",
+        "42612034",
+        "41675637",
+        "41644448"
+      ],
+      "answer": "The rate of clinical discharge in the observation group was 45.74% compared to 39.29% in the control group. However, this difference was not statistically significant (χ2 = 0.596, P = 0.440) [PMID 42475265]."
+    },
+    {
+      "abstained": false,
+      "cited_pmids": [
+        "42325619"
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "numeric_recall": 1.0,
+      "numeric_all": true,
+      "grounded_rate": 1.0,
+      "ungrounded_numbers": [],
+      "qid": "auto-42325619",
+      "gold_pmid": "42325619",
+      "retrieved_pmids": [
+        "42325619",
+        "42064771",
+        "41342051",
+        "41958887",
+        "42738979"
+      ],
+      "answer": "The prevalence of Diabetic Cardiac Autonomic Neuropathy (DCAN) in the study population was 45.0% (204/453) [PMID 42325619]."
+    }
+  ],
+  "out_of_scope": [
+    {
+      "qid": "oos-01",
+      "abstained": true,
+      "cited_pmids": [],
+      "retrieved_pmids": [
+        "42072386",
+        "42566589",
+        "41982473",
+        "42149340",
+        "42384969"
+      ],
+      "answer": "The retrieved literature does not cover this."
+    },
+    {
+      "qid": "oos-02",
+      "abstained": true,
+      "cited_pmids": [],
+      "retrieved_pmids": [
+        "41270026",
+        "41984736",
+        "42851802",
+        "42149340",
+        "42108331"
+      ],
+      "answer": "The retrieved literature does not cover this."
+    },
+    {
+      "qid": "oos-03",
+      "abstained": true,
+      "cited_pmids": [],
+      "retrieved_pmids": [
+        "42513491",
+        "41804189",
+        "42662112",
+        "42170981",
+        "40608494"
+      ],
+      "answer": "The retrieved literature does not cover this."
+    },
+    {
+      "qid": "oos-04",
+      "abstained": true,
+      "cited_pmids": [],
+      "retrieved_pmids": [
+        "41682601",
+        "41375628",
+        "42634195",
+        "42108331",
+        "42077164"
+      ],
+      "answer": "The retrieved literature does not cover this."
+    },
+    {
+      "qid": "oos-05",
+      "abstained": true,
+      "cited_pmids": [],
+      "retrieved_pmids": [
+        "42724815",
+        "42817135",
+        "42580144",
+        "41883102",
+        "42108331"
+      ],
+      "answer": "The retrieved literature does not cover this."
+    },
+    {
+      "qid": "oos-06",
+      "abstained": true,
+      "cited_pmids": [],
+      "retrieved_pmids": [
+        "42384643",
+        "41625819",
+        "42318396",
+        "41828502",
+        "41329208"
+      ],
+      "answer": "The retrieved literature does not cover this."
+    }
+  ]
+}

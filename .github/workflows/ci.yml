@@ -1,0 +1,31 @@
+# Step 5 (automated regression eval + CI): run the unit tests for the
+# evaluation logic on every push. The tests cover the pure functions
+# the reported metrics stand on -- scorers, the structured-output
+# parser/renderer, the guardrail checker, retrieval metrics, RRF
+# fusion, and the benchmark aggregator.
+#
+# Deliberately NOT installed here: the model stack (mlx-lm is
+# Apple-Silicon-only) and the retrieval stack (FAISS, sentence-
+# transformers, the cross-encoder). The full evals need the local
+# model and index and run on the developer's Mac; CI guards the
+# scoring logic they all share.
+name: unit-tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: pip install pytest pydantic
+      - name: Byte-compile all scripts (syntax smoke check)
+        run: python -m compileall -q scripts/
+      - name: Run unit tests
+        run: python -m pytest tests/ -q

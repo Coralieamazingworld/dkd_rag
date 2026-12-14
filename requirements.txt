@@ -1,0 +1,19 @@
+# Retrieval dependencies (embedding + FAISS)
+# Install:  pip install -r requirements.txt
+# Note: sentence-transformers pulls in torch (~200MB CPU wheel); the first
+# run of embed_index.py also downloads the bge model weights (~130MB) once
+# from HuggingFace and caches them.
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+numpy>=1.24
+
+# Generation dependencies (CUDA path, used by ask.py)
+# torch must be the CUDA build: if `nvidia-smi` works but torch reports no
+# CUDA, reinstall from https://pytorch.org/get-started/locally/ with the
+# CUDA option for your system. First run downloads the Qwen2.5-7B-Instruct
+# weights once (~15 GB in bf16; the 4-bit path still downloads bf16 weights
+# and quantizes on load). bitsandbytes is only needed on the 8-15 GB VRAM
+# path; it has no macOS build, hence the platform marker.
+transformers>=4.44.0
+accelerate>=0.33.0
+bitsandbytes>=0.43.0; sys_platform != 'darwin'

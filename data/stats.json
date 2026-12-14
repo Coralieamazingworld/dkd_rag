@@ -1,0 +1,12 @@
+{
+  "papers": 2866,
+  "chunks": 3309,
+  "chunks_per_paper_avg": 1.15,
+  "chunk_chars_mean": 1742,
+  "chunk_chars_median": 1853,
+  "credence_in_corpus": true,
+  "year_range": [
+    "2019",
+    "2027"
+  ]
+}
