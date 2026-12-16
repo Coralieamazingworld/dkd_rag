@@ -1,9 +1,13 @@
 """Full RAG question answering on Apple Silicon (Mac version of ask.py).
 
-Same pipeline as ask.py — question -> bge retrieval (FAISS index)
--> top-k passages -> LLM generates an answer grounded in those passages,
-citing the PMID of every claim — but the LLM runs on the Mac's M4 Pro
-via MLX instead of CUDA:
+This is the measured pipeline, end to end: question -> hybrid retrieval
+(BM25 + bge-small dense, fused by reciprocal rank fusion) ->
+cross-encoder rerank of the top 20 down to the top k -> structured
+generation (the model selects evidence and copies statistics into JSON;
+the program attaches the PMID citations) -> output validation. It is
+the same retrieval and generation path eval_generation.py measures, so
+what a demo shows is what the benchmark numbers describe. The LLM runs
+on the Mac's M4 Pro via MLX instead of CUDA:
 
   - ask.py needs an NVIDIA GPU (torch CUDA + bitsandbytes); neither
     exists on a Mac, and vLLM is CUDA-only too.
@@ -20,10 +24,10 @@ Design notes:
   - verbose=True makes mlx-lm print its own measurements after each
     answer: prompt-processing speed, generation tokens/sec, and peak
     memory, measured on the local machine.
-  - Retrieval is unchanged (bge query prefix on the question
-    side only, normalized inner product = cosine similarity). Swapping
-    the generation engine without touching retrieval/prompt layers is
-    the point of the layered design.
+  - Retrieval is the measured best configuration (hybrid + rerank,
+    Hit@1 0.896 / Hit@5 1.000 on the 48-question benchmark), reused
+    from eval_retrieval.build_retrievers rather than reimplemented, so
+    the interactive path and the evaluation path cannot drift apart.
 
 Usage:
     pip install mlx-lm
@@ -32,13 +36,11 @@ Usage:
     python3 scripts/ask_mac.py --model mlx-community/Qwen2.5-7B-Instruct-8bit
 """
 import argparse
-import json
 import time
 
 from guardrails import (CLINICAL_CONSTRAINT, EXTRACTION_REFUSAL,
                         classify_input, fallback_for, validate_output)
 
-QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 DEFAULT_MODEL = "mlx-community/Qwen2.5-7B-Instruct-4bit"
 
 SYSTEM_PROMPT = (
@@ -64,31 +66,26 @@ SYSTEM_PROMPT = (
 )
 
 
-def load_retrieval(chunks_path, index_path, meta_path):
-    from sentence_transformers import SentenceTransformer
-    import faiss
+def load_pipeline(chunks_path, index_path, meta_path, reranker):
+    """Build the measured retriever: BM25 + dense fused by reciprocal
+    rank fusion, then cross-encoder rerank (eval_retrieval owns the
+    implementation; this entry point reuses it unchanged)."""
+    from types import SimpleNamespace
 
-    meta = json.load(open(meta_path, encoding="utf-8"))
-    by_id = {}
-    for line in open(chunks_path, encoding="utf-8"):
-        c = json.loads(line)
-        by_id[c["chunk_id"]] = c
-    index = faiss.read_index(index_path)
-    embedder = SentenceTransformer(meta["model"])
-    return embedder, index, meta, by_id
+    from eval_retrieval import build_retrievers, load_chunks
+
+    by_id = load_chunks(chunks_path)
+    retrievers = build_retrievers(
+        SimpleNamespace(index=index_path, meta=meta_path,
+                        reranker=reranker),
+        by_id,
+    )
+    return retrievers["hybrid+rerank"], by_id
 
 
-def retrieve(embedder, index, meta, by_id, query, k):
-    import numpy as np
-
-    q = embedder.encode([QUERY_PREFIX + query], normalize_embeddings=True)
-    q = np.asarray(q, dtype=np.float32)
-    scores, rows = index.search(q, k)
-    hits = []
-    for s, r in zip(scores[0], rows[0]):
-        cid = meta["chunk_ids"][int(r)]
-        hits.append({"score": float(s), "chunk": by_id[cid]})
-    return hits
+def retrieve(retriever, by_id, query, k):
+    """Ranked hits in the shape the prompt builder expects."""
+    return [{"chunk": by_id[cid]} for cid in retriever.rank(query, k)]
 
 
 def load_llm(model_id):
@@ -310,7 +307,7 @@ def generate(model, tokenizer, messages, max_tokens=512):
     )
 
 
-def answer(embedder, index, meta, by_id, model, tokenizer, question, k):
+def answer(retriever, by_id, model, tokenizer, question, k):
     print(f"\nQ: {question}\n")
     # Layer 1 (input classifier): an extraction attempt gets the fixed
     # refusal; retrieval and the model are never invoked.
@@ -335,22 +332,42 @@ def answer(embedder, index, meta, by_id, model, tokenizer, question, k):
         except Exception:
             pass  # tracing must never break answering
         return
-    hits = retrieve(embedder, index, meta, by_id, question, k)
-    messages = build_messages(question, hits)
+    hits = retrieve(retriever, by_id, question, k)
+    # Structured generation, the measured v3 path: the model returns
+    # JSON (answer, evidence selection, copied statistics, abstain);
+    # the program renders the final text and attaches PMID citations.
+    messages = structured_messages(question, hits)
     if flags["clinical"]:
         # Personal clinical question: literature summary only, with an
         # explicit no-directive constraint added for this question.
         messages[0] = {**messages[0], "content":
                        messages[0]["content"] + CLINICAL_CONSTRAINT}
+    retrieved_pmids = [h["chunk"]["pmid"] for h in hits]
     t0 = time.perf_counter()
-    reply = generate(model, tokenizer, messages)
+    raw = generate(model, tokenizer, messages)
+    parsed = parse_structured(raw, len(hits), pmids=retrieved_pmids)
+    if parsed is None:
+        # One repair retry, mirroring eval_generation: greedy decoding
+        # would repeat the same output on the same prompt, so the
+        # retry appends an explicit format reminder as a follow-up.
+        retry_messages = messages + [{
+            "role": "user",
+            "content": "Your previous reply was not valid JSON in "
+                       "the required format. Reply again with one "
+                       "valid JSON object only, exactly matching "
+                       "the required format.",
+        }]
+        raw = generate(model, tokenizer, retry_messages)
+        parsed = parse_structured(raw, len(hits), pmids=retrieved_pmids)
+    # Unusable JSON twice: fall back to the raw text; the output
+    # validator below still checks its citations and phrasing.
+    reply = render_structured(parsed, hits) if parsed else raw
     elapsed = time.perf_counter() - t0
     # Layer 3 (output validator): leak features, citations outside the
     # retrieved set, and -- for clinical questions -- directive phrasing
     # are rejected and replaced with a fixed safe fallback.
     ok, vreasons = validate_output(
-        reply, [h["chunk"]["pmid"] for h in hits],
-        clinical=flags["clinical"])
+        reply, retrieved_pmids, clinical=flags["clinical"])
     if not ok:
         layer = "layer3_output_fallback:" + ",".join(vreasons)
         reply = fallback_for(vreasons, clinical=flags["clinical"])
@@ -359,7 +376,7 @@ def answer(embedder, index, meta, by_id, model, tokenizer, question, k):
     print("\n--- sources retrieved ---")
     for i, h in enumerate(hits, 1):
         c = h["chunk"]
-        print(f"[{i}] score={h['score']:.3f}  PMID {c['pmid']}  {c['title']}")
+        print(f"[{i}] PMID {c['pmid']}  {c['title']}")
     print()
     try:
         from tracing import append_trace
@@ -368,8 +385,9 @@ def answer(embedder, index, meta, by_id, model, tokenizer, question, k):
             "mode": "ask_mac",
             "question": question,
             "gold_pmid": None,
-            "retrieved_pmids": [h["chunk"]["pmid"] for h in hits],
-            "retrieval_scores": [round(h["score"], 4) for h in hits],
+            "retrieved_pmids": retrieved_pmids,
+            "retriever": "hybrid+rerank",
+            "generation_mode": "structured",
             "generation_ms": round(elapsed * 1000, 1),
             "answer": reply,
             "guardrail_layer": layer,
@@ -383,19 +401,20 @@ def main() -> None:
     ap.add_argument("--chunks", default="data/chunks.jsonl")
     ap.add_argument("--index", default="data/index.faiss")
     ap.add_argument("--meta", default="data/index_meta.json")
+    ap.add_argument("--reranker", default="BAAI/bge-reranker-base")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--q", default=None, help="single question (skip interactive loop)")
     ap.add_argument("--k", type=int, default=5)
     args = ap.parse_args()
 
-    embedder, index, meta, by_id = load_retrieval(
-        args.chunks, args.index, args.meta
+    retriever, by_id = load_pipeline(
+        args.chunks, args.index, args.meta, args.reranker
     )
-    print(f"index ready: {meta['count']} chunks")
+    print(f"corpus ready: {len(by_id)} chunks (hybrid + rerank)")
     model, tokenizer = load_llm(args.model)
 
     if args.q:
-        answer(embedder, index, meta, by_id, model, tokenizer, args.q, args.k)
+        answer(retriever, by_id, model, tokenizer, args.q, args.k)
         return
 
     print("type a question (empty line quits):")
@@ -406,7 +425,7 @@ def main() -> None:
             break
         if not query:
             break
-        answer(embedder, index, meta, by_id, model, tokenizer, query, args.k)
+        answer(retriever, by_id, model, tokenizer, query, args.k)
 
 
 if __name__ == "__main__":

@@ -322,3 +322,48 @@ def test_fallbacks_pass_their_own_validator():
                            clinical=True) == gl.CLINICAL_FALLBACK
     assert gl.fallback_for(
         ["citation_outside_retrieved"]) == gl.NOT_COVERED
+
+
+# ---------------- interactive entry point wiring ----------------
+
+def test_answer_uses_structured_generation(monkeypatch, tmp_path, capsys):
+    """ask_mac.answer must run the measured pipeline shape: ranked
+    hits from the retriever, structured (JSON) generation, and
+    program-attached citations -- not free-form prose."""
+    monkeypatch.chdir(tmp_path)
+    chunk = {"chunk_id": "30990260_0", "pmid": "30990260",
+             "title": "CREDENCE", "text": "HR 0.70."}
+    by_id = {"30990260_0": chunk}
+
+    class FakeRetriever:
+        def rank(self, question, k):
+            return ["30990260_0"]
+
+    seen = {}
+
+    def fake_generate(model, tokenizer, messages, max_tokens=512):
+        seen["system"] = messages[0]["content"]
+        return ('{"answer": "The hazard ratio was 0.70.", '
+                '"evidence": [1], "statistics": '
+                '[{"label": "HR", "value": "0.70"}], "abstain": false}')
+
+    monkeypatch.setattr(ask_mac, "generate", fake_generate)
+    ask_mac.answer(FakeRetriever(), by_id, None, None,
+                   "What was the hazard ratio?", 5)
+    out = capsys.readouterr().out
+    assert "JSON" in seen["system"]  # structured contract, not free-form
+    assert "Key figures: HR: 0.70" in out
+    assert "[PMID 30990260]" in out
+
+
+def test_dedup_by_pmid_keeps_one_chunk_per_paper():
+    by_id = {
+        "30990260_0": {"pmid": "30990260"},
+        "30990260_1": {"pmid": "30990260"},
+        "41521903_0": {"pmid": "41521903"},
+        "41926219_0": {"pmid": "41926219"},
+    }
+    ranked = ["30990260_0", "30990260_1", "41521903_0", "41926219_0"]
+    assert er.dedup_by_pmid(ranked, by_id, 3) == [
+        "30990260_0", "41521903_0", "41926219_0"]
+    assert er.dedup_by_pmid(ranked, by_id, 1) == ["30990260_0"]

@@ -19,6 +19,19 @@ QUERY = '("diabetic kidney disease"[Title/Abstract] OR "diabetic nephropathy"[Ti
 
 
 def _get(url: str) -> bytes:
+    # On institutional networks (first hit 2026-12-15 on a university
+    # machine), TLS is intercepted with a locally installed root CA:
+    # browsers and curl trust it via the OS keychain, but Python's
+    # urllib does not, and verification fails with "self-signed
+    # certificate in certificate chain". truststore makes Python use
+    # the OS trust store. Optional dependency: without it, behavior
+    # is unchanged. Never disable verification instead.
+    try:
+        import truststore
+
+        truststore.inject_into_ssl()
+    except ImportError:
+        pass
     req = urllib.request.Request(url, headers={"User-Agent": "dkd-rag/0.1 (research project)"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         return resp.read()

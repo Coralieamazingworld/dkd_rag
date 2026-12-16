@@ -163,6 +163,26 @@ class HybridRetriever:
         return fused[:n]
 
 
+def dedup_by_pmid(ranked_chunk_ids, by_id, n):
+    """Keep at most one chunk per paper, highest-ranked first.
+
+    Two chunks of the same paper in the top-k waste a slot that could
+    carry a different source (observed 2026-12-15: CREDENCE occupied
+    two of five slots). Pure function, unit-tested.
+    """
+    seen_pmids = set()
+    kept = []
+    for cid in ranked_chunk_ids:
+        pmid = by_id[cid]["pmid"]
+        if pmid in seen_pmids:
+            continue
+        seen_pmids.add(pmid)
+        kept.append(cid)
+        if len(kept) >= n:
+            break
+    return kept
+
+
 class RerankRetriever:
     """Cross-encoder re-scoring of the hybrid shortlist."""
 
@@ -179,7 +199,7 @@ class RerankRetriever:
         scores = self.encoder.predict(pairs)
         order = sorted(range(len(candidates)), key=lambda i: -scores[i])
         ranked = [candidates[i] for i in order]
-        return ranked[:n]
+        return dedup_by_pmid(ranked, self.by_id, n)
 
 
 RETRIEVER_NAMES = ["dense", "hybrid", "hybrid+rerank"]
