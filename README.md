@@ -112,7 +112,9 @@ scripts/guardrails.py           # layered guardrail: input classifier + output v
 scripts/analyze_traces.py       # per-question failure analysis from traces
 scripts/tracing.py              # JSONL trace logging (per-query observability)
 scripts/benchmark.py            # latency & cost aggregation from traces
-tests/                          # 27 unit tests for the evaluation logic (pytest)
+scripts/tools.py                # agent tools: local retrieval, PubMed search, statistics calculator
+scripts/agent.py                # tool-calling agent loop (dedup, routing, derived-number guardrails)
+tests/                          # 50 unit tests for the evaluation + agent logic (pytest)
 .github/workflows/ci.yml        # CI: byte-compile + unit tests on every push
 data/                     # corpus, chunks, stats (index is built by embed_index.py)
 ```
@@ -363,7 +365,7 @@ build); the layered build's re-measurement is pending.
 
 ### Regression tests & CI
 
-`tests/` holds 27 unit tests over the pure logic the reported
+`tests/` holds 50 unit tests over the pure logic the reported
 metrics stand on — the generation scorers, structured parsing and
 rendering (including citation completion), the guardrail checker,
 the layered guardrail's classifier and output validator, retrieval
@@ -373,6 +375,62 @@ Actions on every push (`.github/workflows/ci.yml`). The
 model-dependent evaluations are deliberately not in CI: they need
 Apple Silicon and the local index, so CI guards the scoring logic
 they all share.
+
+### Agent (tool calling)
+
+`scripts/agent.py` lets the model decide what evidence it needs
+instead of always retrieving once. Three tools (`scripts/tools.py`):
+`retrieve_local_corpus` (the measured hybrid + rerank retriever, with
+PMID-level deduplication after reranking so one paper cannot occupy
+two top-5 slots), `search_pubmed` (live NCBI E-utilities, for
+literature outside the corpus), and `calculate_statistics`
+(deterministic arithmetic for derived quantities). No agent framework:
+mlx-lm has no native tool-calling API, and the loop is small enough to
+own -- the model emits one JSON object per turn, either a tool call or
+the structured final answer, and the program executes, validates, and
+attaches citations exactly as in the fixed pipeline.
+
+The loop's guardrails were each added after a measured live failure
+(2026-12-15), not designed in the abstract:
+
+- **Tool-call dedup.** The first live run repeated an identical
+  `search_pubmed` call four times after errors, burning the whole
+  step budget. Identical tool + arguments now execute once; a call
+  that raised may retry once, a call that succeeded or returned
+  empty may not repeat.
+- **Deterministic termination.** A validated final answer returns
+  immediately; tool calls are capped at four, after which a final
+  answer is forced; one format-repair retry, then abstention. The
+  loop cannot spin.
+- **First-tool routing.** The model kept opening with live PubMed
+  search for questions the local corpus covers (date-sorted PubMed
+  results are noisy). The first call is redirected to the local
+  corpus; PubMed remains available afterwards.
+- **Calculator + evidence provenance.** Derived numbers must come
+  from `calculate_statistics`, never from the model's own arithmetic
+  in the final answer -- live runs produced a sign-flipped
+  "43.2 - 61.2 = -18.0" and a self-contradictory "18.1 (61.2 - 43.2
+  = 18.0)". The final answer is rejected if it reports an NNT or
+  shows arithmetic that does not trace to a calculator result.
+  Inputs must come from retrieved passages; citations point at the
+  input numbers' source.
+- **Statistic-type validation and the NNT guardrail.** Risk
+  (fixed-time probability), rate (events per person-time), and
+  hazard ratio are distinct quantities and are never silently mixed:
+  the calculator requires a declared unit and checks ranges against
+  it, direction is always control - treatment, and NNT is computed
+  **only** from a fixed-time absolute risk difference. From
+  person-years rates it is refused outright -- for CREDENCE, the
+  honest derived quantity is the incidence-rate difference
+  (61.2 - 43.2 = 18.0 events per 1000 patient-years), and the agent
+  must state that a conventional NNT cannot be calculated directly
+  from person-time rates.
+
+Status, honestly: the agent is built, unit-tested (the loop is tested
+with a scripted fake model and fake executors), and exercised live,
+where the guardrails above were each observed firing. A tool-use
+benchmark (tool-selection accuracy over a question set) does not
+exist yet, so no agent accuracy number is claimed here.
 
 ## Failure cases & trade-offs
 
@@ -422,6 +480,11 @@ included for research and portfolio purposes.
 
 ## Roadmap
 
+- Tool-use benchmark for the agent (tool-selection accuracy, loop
+  termination, citation validity over a question set)
+- Layered-guardrail re-measurement on the adversarial set
+- Passage-type metadata (primary study vs review) for pipeline-side
+  primary-source preference
 - FastAPI endpoint (`POST /ask`) over a pluggable generation backend
   (MLX locally, vLLM on a CUDA host)
 - Docker packaging of the CUDA/vLLM path; single-instance cloud deployment
